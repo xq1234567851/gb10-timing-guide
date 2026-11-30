@@ -1,0 +1,49 @@
+id,category,model,precision,size,framework,task,wall_time,kind,date
+M001,图像生成,Qwen-Image-2.1,bf16,31G,diffusers,T2I 1024² @40 步,91.5s,measured,2026-11-17
+M002,图像生成,Qwen-Image-2.1 + P-Q 蒸馏 LoRA,bf16,+0.69G,diffusers,T2I 1024² @6 步(蒸馏 LoRA),12.6s(≈7.3×),measured,2026-11-17
+M003,图像生成,P-Q-Image-2.1-Remove-Object,bf16,+0.17G,diffusers,去物 1–1.8MP @6 步,16–18s/张,measured,2026-11-17
+M004,下载与装载,Qwen-Image-2.1(管线装载),bf16,31G,diffusers,管线装载 冷启,238s,measured,2026-11-17
+M005,下载与装载,Qwen-Image-2.1(管线装载),bf16,31G,diffusers,管线装载 热启,~60s,measured,2026-11-17
+M006,视频生成,Open-H3-Regenerate-2K,,+20.85G 适配件,ComfyUI,"768P 121f 草稿→2K 三步精修,端到端",34.8min,measured,2026-10-29
+M007,视频生成,LTX-2.5 IC-LoRA,int8,,ComfyUI,"V2V 6 跑(含 2 大档),总墙钟",31min,measured,2026-09-11
+M008,下载与装载,下载带宽(hf-mirror 单流),,,,hf-mirror 单流下载测速,154KB/s,measured,2026-11-17
+M009,下载与装载,下载带宽(ModelScope 魔搭),,,,ModelScope 镜像下载测速,12.5MB/s,measured,2026-11-17
+M010,图像生成,Kandinsky-ImageSR-2.0,,10.45GB,,"512 短边输入,x2 各 4 图,输出缩回原尺寸",1.99–2.93s,measured,2026-11-27
+M011,图像生成,Kandinsky-ImageSR-2.0,,10.45GB,,"512 短边输入,x4 各 4 图,输出缩回原尺寸",11.85–12.12s,measured,2026-11-27
+M012,3D生成,Kaze-3D-v0.2,,0.806GB,,"单图→50,000 面网格,28 步",6.26–10.83s/件,measured,2026-11-27
+M013,视频生成,MiniMax-H3(stock),,,,768P 视频单跑(124f),989.9s,measured,2026-11-27
+M014,视频生成,MiniMax-H3(Variable Clock LoRA),,H3+0.876GB LoRA,,768P 视频单跑(73f + hold map),"1,026.3s",measured,2026-11-27
+M015,视频生成,LTX-2.5 slow-motion LoRA,,,,"同题视觉对照,121f",125.1s,measured,2026-11-27
+M016,语音与音频,Breeze-TTS-2,q8_0,3.57GB,"llama.cpp 系(Breeze-TTS-2.cpp,CUDA 后端)","zh 短句(3.1s 音频),命令行每次重载模型",3.22s,measured,2026-11-30
+M017,语音与音频,Breeze-TTS-2,q8_0,3.57GB,"llama.cpp 系(Breeze-TTS-2.cpp,CUDA 后端)","zh 长句(11.4s 音频),命令行每次重载模型",7.30s,measured,2026-11-30
+M018,语音与音频,Breeze-TTS-2,q8_0,3.57GB,"llama.cpp 系(Breeze-TTS-2.cpp,CUDA 后端)",纯生成 RTF(总耗时口径含模型重载),RTF 1.84~1.99,measured,2026-11-30
+M019,语音与音频,Breeze-TTS-2,q8_0,3.57GB,"llama.cpp 系(Breeze-TTS-2.cpp,CUDA 后端)",首包延迟,0.28~0.54s,measured,2026-11-30
+M020,语音与音频,Inworld Voice Isolator v1(离线档),,0.49GB,,9.5s 带噪对白隔离,4.9~7.5s/条,measured,2026-11-30
+M021,语音与音频,Inworld Voice Isolator v1(离线档),,0.49GB,,模型加载,2.33s,measured,2026-11-30
+M022,语音与音频,VoxLock,int8,0.65GB,,9.5s 带噪对白隔离(3 秒干净参考),1.1~1.4s/条,measured,2026-11-30
+M023,语音与音频,VoxLock,int8,0.65GB,,模型加载,0.15s,measured,2026-11-30
+M024,图像检测,Smaug-AI-Image-Detector,bf16,0.91GB,transformers,"单张图,长边缩到 1024,3 crop",0.112s/张,measured,2026-11-30
+M025,图像检测,Smaug-AI-Image-Detector,bf16,0.91GB,transformers,模型加载,6.14s,measured,2026-11-30
+M026,视觉理解,Shot Reader 8B(transformers 路径),bf16,18.3GB,transformers+sdpa,6~8s 镜头→机位/场景 JSON(233~669 新 token),22.7~63.4s/镜,measured,2026-11-30
+M027,视觉理解,Shot Reader 8B(transformers 路径),bf16,18.3GB,transformers+sdpa,模型加载(750 个权重分片),118.2s,measured,2026-11-30
+M028,视觉理解,Shot Reader 8B(transformers 路径),bf16,18.3GB,transformers+sdpa,真实参考片静图镜(0.9~1.9s)→JSON,22~58s,measured,2026-11-30
+M029,视觉理解,Shot Reader 8B(transformers 路径),bf16,18.3GB,transformers+sdpa,真实参考片实拍动态镜(御剑 6.2s)→JSON,71.6s,measured,2026-11-30
+M030,视觉理解,Shot Reader 8B(transformers 路径),bf16,18.3GB,transformers+sdpa,真实参考片实拍动态镜(夜街 13.1s)→JSON,107.7s,measured,2026-11-30
+M031,视觉理解,Shot Reader 8B(transformers 路径),bf16,18.3GB,transformers+sdpa,真实参考片实拍动态镜(监控 7.0s)→JSON,128.6s,measured,2026-11-30
+M032,视觉理解,Shot Reader 8B(vLLM 0.34),bf16,18.3GB,vLLM 0.34,"14 镜片,加载",45.3s,measured,2026-11-30
+M033,视觉理解,Shot Reader 8B(vLLM 0.34),bf16,18.3GB,vLLM 0.34,"14 镜片,整批生成(5152 token,82 tok/s)",62.5s,measured,2026-11-30
+M034,视觉理解,Shot Reader 8B(vLLM 0.34),bf16,18.3GB,vLLM 0.34,"14 镜片,本机整条命令(抽帧→上传→推理→取回→渲染)",118s,measured,2026-11-30
+M035,视觉理解,Shot Reader 8B(transformers 路径),bf16,18.3GB,transformers+sdpa,"同帧 transformers 串行,加载",109.2s,measured,2026-11-30
+M036,视觉理解,Shot Reader 8B(transformers 路径),bf16,18.3GB,transformers+sdpa,"同帧 transformers 串行,生成",498.5s,measured,2026-11-30
+M037,视觉理解,Shot Reader 8B(vLLM 0.34),bf16,18.3GB,vLLM 0.34,单镜生成(739 token),54.6s,measured,2026-11-30
+M038,视觉理解,Shot Reader 8B(vLLM 0.34),bf16,18.3GB,vLLM 0.34,单镜加载(首次含编译 18s),67s,measured,2026-11-30
+M039,下载与装载,下载带宽(hf-mirror 并行),,,,多连接并行 range 聚合测速,2.5~10MB/s,measured,2026-11-30
+M040,下载与装载,ggml(Gitee 镜像浅克隆),,,,ggml 源码浅克隆,5秒,measured,2026-11-30
+M041,下载与装载,下载带宽(hf-mirror 单次测速),,,,夜间单次测速,15.8MB/s,measured,2026-11-30
+M042,下载与装载,下载带宽(hf-mirror 单连接),,,,夜间单连接劣化后,52~90KB/s,measured,2026-11-30
+V001,视频生成,LTX-2.5 IC-LoRA,,,,960×544×97f 单跑,≈3min,vendor,
+V002,视频生成,LTX-2.5 IC-LoRA,,,,1920×1088 单跑,≈19.4min,vendor,
+V003,视频生成,LTX-2.5 IC-LoRA,,,,2× 超分,2.4min,vendor,
+V004,视频生成,LTX-2.5 IC-LoRA,,,,4× 二级,12.9min,vendor,
+V005,视频生成,Open-H3-Regenerate-2K,,,,整链,87.26s→22.45s(3.89×),vendor,
+E001,视频生成,PAN2,int8,38GB,,全链:下载 ~50min + 冷启 ~5min + 冒烟,"40min(估,未测)",estimated,
